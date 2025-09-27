@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  ubuntu1:
+    image: ubuntu:24.04
+    container_name: ubuntu1
+    tty: true
+    command: tail -f /dev/null   # keeps container running
+    ports:
+      - "27017:27017"   # host 27017 -> container 27017
+    volumes:
+      - ./workspace1:/workspace
+
+  ubuntu2:
+    image: ubuntu:24.04
+    container_name: ubuntu2
+    tty: true
+    command: tail -f /dev/null
+    ports:
+      - "27018:27017"   # host 27018 -> container 27017
+    volumes:
+      - ./workspace2:/workspace
